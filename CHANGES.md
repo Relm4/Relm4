@@ -4,12 +4,38 @@
 
 ### Added
 
++ chore: adw::ToggleGroup factory over adw::Toggle & refactor nix
++ core: Implement container and factory traits for `adw::WrapBox`
++ docs: Document `update_view` requirement on factory methods
++ core: Implement container traits for `gtk::TreeExpander`, `gtk::MenuButton`, `gtk::SearchBar`, `gtk::Viewport`, and
+  `adw::Dialog`
++ macros: Allow setting conditional widget `gtk::Stack` properties
++ core: Implement factory view for `gtk::Fixed`
++ macros: Conditional root widgets
++ binding: Added more String bindings for various Entry widgets
+
+### Changed
+
++ macros: Deprecate `#[transition]` conditional widget attribute
++ examples: Replace deprecated `#[transition]` attribute
+
+### Fixed
+
++ core: Reuse one `CssProvider` in `inline_css` so repeated updates do not leak providers
++ core: Pass only the program name to GApplication unless `with_args` is set, so app-specific flags are not rejected as unknown options
++ components: fix the unwanted call to `SimpleComboRowMsg::UpdateIndex` after calling `SimpleComboRowMsg::UpdateData`
+
+## 0.11.0 - 2026-05-10
+
+### Added
+
 + exclude nix files when publishing to crates.io. [commit](https://github.com/Relm4/Relm4/commit/365c15f0d2453883441707291b90beb143729d0e)
 + components: Let popover menu of recent files from `OpenButton` component grow and shrink naturally.
 + components: Let popover menu of recent files from `OpenButton` component to show vertical scrolling when it is necessary.
 + components: Deactivate recent files popover menu button from `OpenButton` component when there are no recent files
   and activate it back when files were opened.
 + examples: Documentation
++ GNOME 50 features
 
 ### Changed
 

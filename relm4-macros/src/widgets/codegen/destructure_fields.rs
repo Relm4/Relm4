@@ -46,7 +46,7 @@ impl Widget {
 }
 
 impl ConditionalWidget {
-    fn destructure_stream(&self, stream: &mut TokenStream2) {
+    pub(crate) fn destructure_stream(&self, stream: &mut TokenStream2) {
         let name = &self.name;
 
         stream.extend(quote! { #name, });
@@ -62,6 +62,10 @@ impl ConditionalWidget {
                     arm.widget.destructure_stream(stream);
                 }
             }
+        }
+
+        if let Some(properties) = &self.properties {
+            properties.destructure_stream(stream);
         }
     }
 }

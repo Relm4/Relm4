@@ -65,6 +65,7 @@ The `relm4` crate has four feature flags:
 | `macros`     | Enable macros by re-exporting [`relm4-macros`](https://crates.io/crates/relm4-macros) | ✅ |
 | `libadwaita` | Improved support for [libadwaita](https://gitlab.gnome.org/World/Rust/libadwaita-rs)  | - |
 | `libpanel`   | Improved support for [libpanel](https://gitlab.gnome.org/World/Rust/libpanel-rs)      | - |
+| `gnome_50`   | Enable all version feature flags of all dependencies to match the GNOME 50 SDK        | - |
 | `gnome_49`   | Enable all version feature flags of all dependencies to match the GNOME 49 SDK        | - |
 | `gnome_48`   | Enable all version feature flags of all dependencies to match the GNOME 48 SDK        | - |
 | `gnome_47`   | Enable all version feature flags of all dependencies to match the GNOME 47 SDK        | - |
@@ -185,10 +186,10 @@ fn main() {
 - [Words!](https://codeberg.org/petsoi/words) - [on Flathub](https://flathub.org/apps/page.codeberg.petsoi.words) - A word game similar to Wordle
 - [LACT](https://github.com/ilya-zlobintsev/lact) - A GPU configuration and info utility
 - [xdg-mimer](https://github.com/ketetefid/xdg-mimer) - A GUI tool for managing MIME associations using XDG standards
-- [CoDLinux](https://gitlab.com/kazam0180/codlinux) - A [CoD](https://en.wikipedia.org/wiki/Call_of_Duty) & [CoD:UO](https://en.wikipedia.org/wiki/Call_of_Duty:_United_Offensive) client helper for GNU/Linux
 - [waypomo](https://tangled.sh/@wrl.sh/waypomo) - endless pomodoro timer for wlroots compositors (uses gtk4-layer-shell)
 - [Vinyl](https://codeberg.org/M23Snezhok/Vinyl) - A simple adwaita audio player  
 - [ratic](https://gitlab.gnome.org/ratcornu/ratic) - A fully-featured music player.
+- [wayle](https://github.com/wayle-rs/wayle) - A compositor agnostic shell with extensive customization 
 
 ## License
 

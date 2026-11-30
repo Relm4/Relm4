@@ -28,10 +28,9 @@ include = [
 
 [package.metadata.docs.rs]
 all-features = true
-rustc-args = ["--cfg", "docsrs"]
-cargo-args = ["-Zunstable-options", "-Zrustdoc-scrape-examples"]
-# enable unstable features in the documentation
 rustdoc-args = ["--cfg", "docsrs"]
+# enable unstable features in the documentation
+cargo-args = ["-Zunstable-options", "-Zrustdoc-scrape-examples"]
 
 [features]
 default = ["css", "macros", "gnome_42"]
@@ -39,6 +38,7 @@ css = ["relm4-css"]
 libadwaita = ["adw"]
 libpanel = ["panel"]
 macros = ["relm4-macros"]
+gnome_50 = ["gnome_49", "gtk/gnome_50", "adw/v1_9"]
 gnome_49 = ["gnome_48", "gtk/gnome_49", "adw/v1_8"]
 gnome_48 = ["gnome_47", "gtk/gnome_48", "adw/v1_7"]
 gnome_47 = ["gnome_46", "gtk/gnome_47", "adw/v1_6"]
@@ -49,7 +49,7 @@ gnome_43 = ["gnome_42", "gtk/gnome_43", "adw/v1_2"]
 gnome_42 = ["gtk/gnome_42"]
 
 # All features except docs. This is also used in the CI
-all = ["macros", "libadwaita", "panel", "panel/v1_4"]
+all = ["macros", "libadwaita", "panel", "gnome_50"]
 
 [dependencies]
 adw = { workspace = true, optional = true }

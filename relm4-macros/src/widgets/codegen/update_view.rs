@@ -100,7 +100,7 @@ impl Widget {
 }
 
 impl ConditionalWidget {
-    fn update_view_stream(&self, stream: &mut TokenStream2, model_name: &Ident) {
+    pub(crate) fn update_view_stream(&self, stream: &mut TokenStream2, model_name: &Ident) {
         let brach_stream = match &self.branches {
             ConditionalBranches::If(if_branches) => {
                 let mut stream = TokenStream2::new();
@@ -161,6 +161,10 @@ impl ConditionalWidget {
             let current_page = #w_name.visible_child_name().map_or("".to_string(), |s| s.as_str().to_string());
             #w_name.set_visible_child_name(#brach_stream);
         });
+
+        if let Some(properties) = &self.properties {
+            properties.update_view_stream(stream, w_name, None, model_name, false);
+        }
     }
 }
 
