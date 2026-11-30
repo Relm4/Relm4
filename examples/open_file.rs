@@ -6,9 +6,9 @@ use std::path::PathBuf;
 use std::sync::OnceLock;
 
 // This example must be run with a path argument
-// `cargo run --example open_files "/path/like/this.opus"`
+// `cargo run --example open_file "/path/like/this.opus"`
 
-static APP_ID: &str = "relm4.example.open_files";
+static APP_ID: &str = "relm4.example.open_file";
 
 pub static OPEN_FILE: OnceLock<PathBuf> = OnceLock::new();
 
