@@ -144,6 +144,10 @@ Perform non-blocking asynchronous operations with
 Perform non-blocking synchronous operations with
 [synchronous commands](https://relm4.org/book/stable/threads_and_async/commands.html#synchronous-tasks).
 
+### `open_file.rs`
+
+Showing how to correctly open files in a Relm4 application with [xdg-portals](https://flatpak.github.io/xdg-desktop-portal/docs/) support.
+
 ### `popover.rs`
 
 Use [`Popover`](https://docs.rs/gtk4/latest/gtk4/struct.Popover.html)s to show additional information or controls.
