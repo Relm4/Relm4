@@ -1,11 +1,11 @@
 use proc_macro2::TokenStream as TokenStream2;
 use quote::{quote, quote_spanned};
-use syn::Ident;
 use syn::spanned::Spanned;
+use syn::{Ident, punctuated::Punctuated, token};
 
 use crate::widgets::{
     AssignProperty, AssignPropertyAttr, ConditionalBranches, ConditionalWidget, MatchArm,
-    Properties, Property, PropertyName, PropertyType, ReturnedWidget, Widget,
+    Properties, Property, PropertyName, PropertyType, ReturnedWidget, Widget, WidgetTemplateAttr,
 };
 
 use super::assign::AssignInfo;
@@ -15,6 +15,7 @@ impl Property {
         &self,
         stream: &mut TokenStream2,
         w_name: &Ident,
+        template_path: Option<Punctuated<Ident, token::Dot>>,
         model_name: &Ident,
         is_conditional: bool,
     ) {
@@ -23,11 +24,12 @@ impl Property {
                 stream,
                 &self.name,
                 w_name,
+                template_path,
                 model_name,
                 is_conditional,
             ),
             PropertyType::Widget(widget) => {
-                widget.conditional_init_stream(stream, model_name, is_conditional);
+                widget.conditional_init_stream(stream, Some(w_name), model_name, is_conditional);
             }
             PropertyType::ConditionalWidget(cond_widget) => {
                 cond_widget.conditional_init_stream(stream, model_name);
@@ -42,11 +44,18 @@ impl Properties {
         &self,
         stream: &mut TokenStream2,
         w_name: &Ident,
+        template_path: Option<Punctuated<Ident, token::Dot>>,
         model_name: &Ident,
         is_conditional: bool,
     ) {
         for prop in &self.properties {
-            prop.conditional_init_stream(stream, w_name, model_name, is_conditional);
+            prop.conditional_init_stream(
+                stream,
+                w_name,
+                template_path.clone(),
+                model_name,
+                is_conditional,
+            );
         }
     }
 }
@@ -57,18 +66,33 @@ impl Widget {
         stream: &mut TokenStream2,
         model_name: &Ident,
     ) {
-        self.conditional_init_stream(stream, model_name, false);
+        self.conditional_init_stream(stream, None, model_name, false);
     }
 
     fn conditional_init_stream(
         &self,
         stream: &mut TokenStream2,
+        parent_widget_name: Option<&Ident>,
         model_name: &Ident,
         is_conditional: bool,
     ) {
         let w_name = &self.name;
-        self.properties
-            .conditional_init_stream(stream, w_name, model_name, is_conditional);
+        let template_path = if self.template_attr == WidgetTemplateAttr::TemplateChild {
+            parent_widget_name.map(|parent_widget_name| {
+                self.func
+                    .widget_template_path(parent_widget_name, &self.name)
+            })
+        } else {
+            None
+        };
+
+        self.properties.conditional_init_stream(
+            stream,
+            w_name,
+            template_path,
+            model_name,
+            is_conditional,
+        );
         if let Some(returned_widget) = &self.returned_widget {
             returned_widget.conditional_init_stream(stream, model_name, is_conditional);
         }
@@ -83,7 +107,7 @@ impl ConditionalWidget {
     ) {
         if let Some(properties) = &self.properties {
             let w_name = &self.name;
-            properties.conditional_init_stream(stream, w_name, model_name, true);
+            properties.conditional_init_stream(stream, w_name, None, model_name, true);
         }
         self.conditional_init_stream(stream, model_name);
     }
@@ -97,6 +121,7 @@ impl ConditionalWidget {
                     let mut inner_update_stream = TokenStream2::new();
                     branch.widget.conditional_init_stream(
                         &mut inner_update_stream,
+                        None,
                         model_name,
                         true,
                     );
@@ -111,6 +136,7 @@ impl ConditionalWidget {
                     let mut inner_update_stream = TokenStream2::new();
                     match_arm.widget.conditional_init_stream(
                         &mut inner_update_stream,
+                        None,
                         model_name,
                         true,
                     );
@@ -161,7 +187,7 @@ impl ReturnedWidget {
     ) {
         let w_name = &self.name;
         self.properties
-            .conditional_init_stream(stream, w_name, model_name, is_conditional);
+            .conditional_init_stream(stream, w_name, None, model_name, is_conditional);
     }
 }
 
@@ -171,6 +197,7 @@ impl AssignProperty {
         stream: &mut TokenStream2,
         p_name: &PropertyName,
         widget_name: &Ident,
+        template_path: Option<Punctuated<Ident, token::Dot>>,
         model_name: &Ident,
         is_conditional: bool,
     ) {
@@ -183,7 +210,7 @@ impl AssignProperty {
                         let mut info = AssignInfo {
                             stream,
                             widget_name,
-                            template_path: None,
+                            template_path,
                             is_conditional,
                         };
                         self.assign_stream(&mut info, p_name, true);
@@ -199,7 +226,7 @@ impl AssignProperty {
                         let mut info = AssignInfo {
                             stream: &mut assign_stream,
                             widget_name,
-                            template_path: None,
+                            template_path,
                             is_conditional,
                         };
 
