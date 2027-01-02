@@ -16,6 +16,8 @@
 
 ### Changed
 
++ relm4-components: remove unused initialized field from open_button component
++ relm4-components: remove [broken lsp tracker-2.3](https://github.com/AaronErhardt/Tracker/issues/19) crate from open_button component
 + macros: Deprecate `#[transition]` conditional widget attribute
 + examples: Replace deprecated `#[transition]` attribute
 

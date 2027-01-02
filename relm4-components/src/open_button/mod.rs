@@ -22,17 +22,11 @@ use factory::FileListItem;
 /// Creates a button with custom text that can be used to open a file chooser dialog. If a file is
 /// chosen, then it will be emitted as an output. The component can also optionally display a
 /// popover list of open files if [`OpenButtonSettings::recently_opened_files`] is set to a value.
-#[tracker::track]
 #[derive(Debug)]
 pub struct OpenButton {
-    #[do_not_track]
     config: OpenButtonSettings,
-    #[do_not_track]
     dialog: Controller<OpenDialog>,
-    #[do_not_track]
     recent_files: Option<FactoryVecDeque<FileListItem>>,
-    initialized: bool,
-    #[do_not_track]
     reset_popover: bool,
 }
 
@@ -189,10 +183,8 @@ impl SimpleComponent for OpenButton {
         let mut model = Self {
             config: settings,
             dialog,
-            initialized: false,
             recent_files: None,
             reset_popover: false,
-            tracker: 0,
         };
 
         if let Some(filename) = model.config.recently_opened_files {
