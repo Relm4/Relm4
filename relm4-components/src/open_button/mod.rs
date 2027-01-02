@@ -27,7 +27,6 @@ pub struct OpenButton {
     config: OpenButtonSettings,
     dialog: Controller<OpenDialog>,
     recent_files: Option<FactoryVecDeque<FileListItem>>,
-    initialized: bool,
     reset_popover: bool,
 }
 
@@ -184,7 +183,6 @@ impl SimpleComponent for OpenButton {
         let mut model = Self {
             config: settings,
             dialog,
-            initialized: false,
             recent_files: None,
             reset_popover: false,
         };
