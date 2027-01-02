@@ -31,7 +31,6 @@ relm4 = { workspace = true, default-features = false, features = [
     "macros",
 ] }
 reqwest = { workspace = true, optional = true }
-tracker.workspace = true
 
 [features]
 default = []
